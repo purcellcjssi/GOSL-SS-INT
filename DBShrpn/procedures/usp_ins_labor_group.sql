@@ -28,10 +28,12 @@ GO
 
 
     Parameters:
-        @p_user_id       =  User ID (i.e. 'DBS')
-        @p_batchname     = Job Scheduler Batch Name (i.e. 'GHR')
-        @p_qualifier     = Job Scheduler Qualifier (i.e. 'INTERFACES')
-        @p_activity_date = Current System Date
+        @p_user_id             =  User ID (i.e. 'DBS')
+        @p_batchname           = Job Scheduler Batch Name (i.e. 'GHR')
+        @p_qualifier           = Job Scheduler Qualifier (i.e. 'INTERFACES')
+        @p_activity_date       = Current System Date
+        @p_eempl_audit_tbl_ind = Flag to determine whether to populate SmartStream audit table for employee employment table changes
+        @p_debug               = Debug flag (Y/N) Enables logging to table dbo.ghr_debug
 
 
     Example:
@@ -53,6 +55,7 @@ GO
             06/10/2026                              3) Added procedure usp_upd_emp_employment call to update SmartStream Employee Employment table
     2.0.00  09/14/2026  CJP                     - Phase III
                                                     1) Updated bad error messages to include 'bypassing record' in the description for clarity
+            11/23/2026  CJP                         2) Added logic to enable dynamic logging
 
 ************************************************************************************/
 

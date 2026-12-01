@@ -243,7 +243,7 @@ BEGIN
             INSERT INTO DBShrpn.dbo.ghr_debug (text_line)
             VALUES
                   (REPLICATE('*', 50))
-                ,('Procedure DBShrpn.dbo.usp_ins_position_title - Parameters:')
+                ,('Procedure DBShrpn.dbo.usp_perform_transfer - Parameters:')
                 ,('@p_user_id = '       + @v_single_quote + @p_user_id                              + @v_single_quote)
                 ,('@p_batchname = '     + @v_single_quote + @p_batchname                            + @v_single_quote)
                 ,('@p_qualifier = '     + @v_single_quote + @p_qualifier                            + @v_single_quote)

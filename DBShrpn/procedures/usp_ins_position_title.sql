@@ -586,10 +586,10 @@ BEGIN
                     BEGIN
 
                         -- Debug
-                        SET @v_step_position = 'Emp Assignment - EXEC DBShrpn.dbo.usp_hsp_upd_hasg_reassign Debug'
-
                         IF (@p_debug = 'Y')
                         BEGIN
+
+                            SET @v_step_position = 'Emp Assignment - EXEC DBShrpn.dbo.usp_hsp_upd_hasg_reassign Debug'
 
                             -- Debug
                             INSERT DBShrpn.dbo.ghr_debug (text_line)

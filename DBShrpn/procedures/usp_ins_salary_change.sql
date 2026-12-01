@@ -746,12 +746,11 @@ BEGIN
                 IF (@cur_ea_job_or_pos_id <> @job_or_pos_id)
                     BEGIN
 
-
-                        SET @v_step_position = 'Emp Assignment - Reassign Debug'
-
                         -- Debug
                         IF (@p_debug = 'Y')
                         BEGIN
+
+                            SET @v_step_position = 'Emp Assignment - Reassign Debug'
 
                             INSERT DBShrpn.dbo.ghr_debug (text_line)
                             VALUES
@@ -1051,11 +1050,11 @@ BEGIN
                             , (', @emp_chgstamp                  = ' +                   CONVERT(varchar, @cur_ea_chgstamp, 0)                                                    )         -- smallint
                             , (' ');
 
-                        END
+                            -- Commit records in case an error is encountered
+                            IF (@@TRANCOUNT > 0)
+                                COMMIT TRAN
 
-                        -- Commit records in case an error is encountered
-                        IF (@@TRANCOUNT > 0)
-                            COMMIT TRAN
+                        END
 
 
                         SET @v_step_position = 'Emp Assignment - Update Assignment'

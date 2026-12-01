@@ -247,7 +247,7 @@ BEGIN
             INSERT INTO DBShrpn.dbo.ghr_debug (text_line)
             VALUES
                   (REPLICATE('*', 50))
-                ,('Procedure DBShrpn.dbo.usp_ins_position_title - Parameters:')
+                ,('Procedure DBShrpn.dbo.usp_ins_status_change - Parameters:')
                 ,('@p_user_id = '       + @v_single_quote + @p_user_id                              + @v_single_quote)
                 ,('@p_batchname = '     + @v_single_quote + @p_batchname                            + @v_single_quote)
                 ,('@p_qualifier = '     + @v_single_quote + @p_qualifier                            + @v_single_quote)
@@ -1231,8 +1231,6 @@ BEGIN
                         IF (@w_curr_status IN ('A','I'))
                             BEGIN
 
-
-
                                 SELECT @pay_status_code = eempl.pay_status_code
                                     , @old_eff_date     = eempl.eff_date
                                 FROM DBShrpn.dbo.uvu_emp_employment_most_rec eempl
@@ -1259,6 +1257,7 @@ BEGIN
                                     , (' ');
 
                                 END
+
 
                                 SET @v_step_position = @v_step_position + ' (''A'' or ''I'')'
 

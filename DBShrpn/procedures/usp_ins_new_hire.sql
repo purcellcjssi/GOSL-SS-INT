@@ -1142,6 +1142,10 @@ BEGIN
                         , (', @p_emp_workers_comp_cvg_cd '           + '= ' + @v_single_quote + RTRIM(@w_emp_workers_comp_cvg_cd) + @v_single_quote)
                         , (' ');
 
+                    -- Issue commit to save debug records in case rollback is issued in usp_ins_hemp
+                    IF (@@TRANCOUNT > 0)
+                        COMMIT TRAN
+
                 END
 
                 SET @v_step_position = 'Execute DBShrpn.dbo.usp_ins_hemp'
