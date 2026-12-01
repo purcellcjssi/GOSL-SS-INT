@@ -2425,7 +2425,7 @@ if @p_employer_taxing_ctry_code = 'US'
 Declare @p_rc       int,
         @p_ret_mess varchar(50)
 
-Execute usp_ins_hemp     @p_employer_taxing_ctry_code,
+Execute usp_ins_hemp_02     @p_employer_taxing_ctry_code,
                             @p_employer_id,
                             @p_employee_id,
                             @p_income_tax_stat_code,
