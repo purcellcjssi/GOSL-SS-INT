@@ -1007,6 +1007,13 @@ BEGIN
                                     , (', @p_old_chgstamp             = ' + @v_single_quote + CONVERT(varchar, @w_old_chgstamp, 0)          + @v_single_quote)
                                     , (' ');
 
+                                    -- Commit records in case an error is encountered in usp_upd_hmpl_rehire
+                                    IF (@@TRANCOUNT > 0)
+                                    BEGIN
+                                        COMMIT TRAN
+                                        BEGIN TRAN
+                                    END
+
                                 END
 
 
@@ -1199,6 +1206,12 @@ BEGIN
                                     , (', @p_old_chgstamp                   = ' + @v_single_quote + CONVERT(varchar, @w_old_chgstamp, 0)                + @v_single_quote)
                                     , (' ');
 
+                                    -- Commit records in case an error is encountered in usp_upd_hmpl_inactivate
+                                    IF (@@TRANCOUNT > 0)
+                                    BEGIN
+                                        COMMIT TRAN
+                                        BEGIN TRAN
+                                    END
                                 END
 
                                 SET @v_step_position = @v_step_position + ' - Active'
@@ -1255,6 +1268,13 @@ BEGIN
                                     , (', @p_last_day_paid              = ' + @v_single_quote + CONVERT(varchar, @v_BEG_OF_TIME_DATE, 112)          + @v_single_quote)
                                     , (', @p_old_chgstamp               = ' + @v_single_quote + CONVERT(varchar, @w_old_chgstamp, 0)                + @v_single_quote)
                                     , (' ');
+
+                                    -- Commit records in case an error is encountered in usp_upd_hmpl_terminate
+                                    IF (@@TRANCOUNT > 0)
+                                    BEGIN
+                                        COMMIT TRAN
+                                        BEGIN TRAN
+                                    END
 
                                 END
 

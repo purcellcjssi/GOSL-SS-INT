@@ -898,6 +898,8 @@ BEGIN
                                 , (', @ret                           = ' +                   CONVERT(varchar, @v_ret_val_usp_ins_hepy_insert, 0))
                                 , ('')
 
+                            -- No rollback in usp_ins_hepy_insert
+
                         END
 
 

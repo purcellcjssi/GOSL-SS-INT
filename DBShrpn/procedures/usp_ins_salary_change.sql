@@ -798,9 +798,13 @@ BEGIN
                             , (', @app_new_shift_rate_id       = ' + @v_single_quote + @v_EMPTY_SPACE                                        + @v_single_quote)
                             , (' ');
 
-                            -- Commit records in case an error is encountered
+                            -- Commit records in case an error is encountered in usp_hsp_upd_hasg_reassign
                             IF (@@TRANCOUNT > 0)
+                            BEGIN
                                 COMMIT TRAN
+                                BEGIN TRAN
+                            END
+
                         END
 
 
@@ -1050,9 +1054,12 @@ BEGIN
                             , (', @emp_chgstamp                  = ' +                   CONVERT(varchar, @cur_ea_chgstamp, 0)                                                    )         -- smallint
                             , (' ');
 
-                            -- Commit records in case an error is encountered
+                            -- Commit records in case an error is encountered in usp_hsp_upd_hasg
                             IF (@@TRANCOUNT > 0)
+                            BEGIN
                                 COMMIT TRAN
+                                BEGIN TRAN
+                            END
 
                         END
 

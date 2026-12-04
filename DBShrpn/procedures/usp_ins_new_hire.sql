@@ -1144,7 +1144,10 @@ BEGIN
 
                     -- Issue commit to save debug records in case rollback is issued in usp_ins_hemp
                     IF (@@TRANCOUNT > 0)
+                    BEGIN
                         COMMIT TRAN
+                        BEGIN TRAN
+                    END
 
                 END
 
@@ -1166,7 +1169,6 @@ BEGIN
                     , @p_marital_status_code_1             = @w_marital_status_code_1
                     , @p_national_id_1_type_code           = @national_id_type_code
                     , @p_national_id_1                     = @national_id
-
                     , @p_addr_1_type_code                  = @w_addr_1_type_code
                     , @p_addr_1_fmt_code                   = @addr_fmt_code
                     , @p_addr_1_line_1                     = @addr_line_1
@@ -1181,7 +1183,6 @@ BEGIN
                     , @p_addr_1_ctry_sub_entity_code       = @v_EMPTY_SPACE     -- @state_prov  -- Parrish Drop Down is not being used by St Lucia
                     , @p_addr_1_postal_code                = @postal_code
                     , @p_addr_1_country_code               = @country_code
-
                     , @p_assigned_to_code                  = @w_assigned_to_code
                     , @p_job_or_pos_id                     = @w_job_or_pos_id       -- need real value
                     , @p_organization_chart_name           = @organization_chart_name

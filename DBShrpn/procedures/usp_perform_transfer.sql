@@ -948,6 +948,7 @@ BEGIN
                     , (', @p_use_policy_xfer_options '       + '= ' + @v_single_quote + 'Y'                                                          + @v_single_quote)
                     , (' ');
 
+                    -- No rollback in usp_upd_hrpn_02_trn
                 END
 
 
@@ -998,10 +999,11 @@ BEGIN
                     , (', @p_system_user_id '           + '= ' + @v_single_quote + 'DBS'                              + @v_single_quote)
                     , (', @p_pay_group_id '             + '= ' + @v_single_quote + RTRIM(@pay_group_id)               + @v_single_quote)
 
+                    -- no rollback in DBShrpn.dbo.usp_ins_hpep_02_trn
                 END
 
                 -- Executes transfer updates in DBShrpy (emp_pmt* tables)
-                SET @v_step_position = 'Execute DBShrpn.dbo.usp_ins_hpep_02_trn'
+                SET @v_step_position = 'Execute DBShrpy.dbo.usp_ins_hpep_02_trn'
 
                 EXECUTE DBShrpy.dbo.usp_ins_hpep_02_trn
                       @p_emp_id                     = @emp_id
