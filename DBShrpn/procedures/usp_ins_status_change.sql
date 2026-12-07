@@ -61,6 +61,8 @@ GO
             06/18/2026                              3) Fixed Labor Group update - emp_id was missing in where clause
                                                     4) Added logic if pay group id is invalid, default to '99999'
                                                     5) Disabled validation (U00036) for transfer date greater than position effective date since not applicable to GOSL
+            12/7/2026                               6) Exit cursor loop if employee does not exist in DBShrpn.dbo.employee table
+                                                        -- Elimnates need to handle null values in subsequent validations
 
 ************************************************************************************/
 
@@ -507,6 +509,8 @@ BEGIN
                             , @p_audit_id           = @aud_id
 
                         SET @w_fatal_error = 1
+                        --exit loop if employee does not exist
+                        GOTO BYPASS_EMPLOYEE
 
                     END
 
@@ -843,6 +847,8 @@ BEGIN
 
                         SET @msg_id = 'U00022'
                         SET @v_step_position = RTRIM(@msg_id) + ' Rehire - Associate Not Terminated'
+
+-- need to account for null @w_curr_status_value if emploee does not exist
 
                         INSERT INTO #tbl_ghr_msg
                         SELECT @msg_id As msg_id

@@ -56,6 +56,7 @@ GO
    version  date        developer   SCR         description
    -------  ----------  ---------   -----       ------------------------------------
    1.0.00   08/27/2025  CJP                     - Created 10/10/2025
+   1.0.01   12/7/2026   CJP                     - Increased size of msg_desc from varchar(255) to varchar(4000) to accommodate longer error messages
 
 ************************************************************************************/
 CREATE procedure dbo.usp_verification_rpt_csv
@@ -109,7 +110,7 @@ BEGIN
     , end_date                              varchar(255)            NOT NULL
     , proc_flag                             varchar(255)            NOT NULL
     , msg_id                                varchar(255)            NOT NULL
-    , msg_desc                              varchar(255)            NOT NULL
+    , msg_desc                              varchar(4000)            NOT NULL
     )
 
     -- Table used to translate event ids and return event counts for all events
