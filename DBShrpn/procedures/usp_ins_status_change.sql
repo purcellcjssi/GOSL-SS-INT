@@ -65,6 +65,8 @@ GO
     2.0.00  09/14/2026  CJP                     - Phase III
                                                     1) Updated bad error messages to include 'bypassing record' in the description for clarity
             11/23/2026  CJP                         2) Added logic to enable dynamic logging
+            12/7/2026                               3) Exit cursor loop if employee does not exist in DBShrpn.dbo.employee table
+                                                        -- Elimnates need to handle null values in subsequent validations
 
 ************************************************************************************/
 
@@ -530,7 +532,9 @@ BEGIN
                             , @p_activity_date      = @p_activity_date
                             , @p_audit_id           = @aud_id
 
-                        SET @w_fatal_error = 1
+                        --SET @w_fatal_error = 1
+                        -- exit loop if employee does not exist
+                        GOTO BYPASS_EMPLOYEE
 
                     END
 

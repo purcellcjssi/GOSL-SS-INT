@@ -62,6 +62,7 @@ GO
             09/02/2026  CJP                         3) Added server_name column
                                                     4) Added change event statistic counts by activity status
                                                     5) Moved statistic counts to column msg_p1
+            12/7/2026   CJP                         6) Increased size of msg_desc from varchar(255) to varchar(4000) to accommodate longer error messages
 
 ************************************************************************************/
 CREATE procedure dbo.usp_verification_rpt_csv
@@ -116,7 +117,7 @@ BEGIN
     , end_date                              varchar(255)            NOT NULL
     , proc_flag                             varchar(255)            NOT NULL
     , msg_id                                varchar(255)            NOT NULL
-    , msg_desc                              varchar(255)            NOT NULL
+    , msg_desc                              varchar(4000)           NOT NULL
     , msg_p1                                varchar(255)            NOT NULL
     , msg_p2                                varchar(255)            NOT NULL
     )
