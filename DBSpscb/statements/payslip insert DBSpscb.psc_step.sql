@@ -9,7 +9,7 @@ BEGIN
                           'PAYSLIP_INTERFACE_MANUAL'
                           ,'PAYSLIP_INTERFACE_BATDISB'
               ))
-  GO
+
 
 
   INSERT [dbo].[psc_step] ([psc_userid], [psc_batchname], [psc_qualifier], [psc_stepname], [psc_step_number], [psc_prev_step], [psc_next_step], [psc_ignore_step_sw], [psc_dbs_prog_sw], [psc_unique_id], [psc_class], [psc_priority], [psc_condx_test], [psc_condx_test_code], [psc_condx_next_step], [psc_last_updt_date], [psc_last_comp_date], [psc_last_comp_rc], [psc_pgm_name], [psc_pgm_parms], [chgstamp])
